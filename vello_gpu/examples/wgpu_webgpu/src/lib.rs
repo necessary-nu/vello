@@ -64,7 +64,7 @@ impl RendererWrapper {
             .formats
             .iter()
             .copied()
-            .find(|format| !format.is_srgb())
+            .find(|format| !format.has_srgb_suffix())
             .unwrap_or(capabilities.formats[0]);
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
@@ -457,6 +457,7 @@ impl AppState {
                 | wgpu::TextureUsages::COPY_DST
                 | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
 
         queue.write_texture(

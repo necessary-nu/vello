@@ -208,13 +208,16 @@ unsafe fn wrap_metal_texture(
         format,
         usage: wgpu::TextureUsages::TEXTURE_BINDING,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     };
-    // SAFETY: `hal_texture` was just created to match `descriptor`.
+    // SAFETY: `hal_texture` was just created to match `descriptor`, and its contents are
+    // the decoded frame, so it is cleared.
     unsafe {
         device.create_texture_from_hal::<wgpu::hal::api::Metal>(
             hal_texture,
             &descriptor,
             wgpu::TextureUses::RESOURCE,
+            true,
         )
     }
 }
